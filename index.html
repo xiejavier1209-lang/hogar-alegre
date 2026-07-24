@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOGAR ALEGRE · Tienda de Regalos y Artículos para el Hogar · Almagro</title>
+    <meta name="description" content="HOGAR ALEGRE, tu tienda de regalos, artículos de uso diario, ropa, calzado y más en Almagro. Av. Corrientes 4113. ¡Visitanos!">
+    <style>
+        :root {
+            --warm: #E07B3C;
+            --warm-light: #F5E6D8;
+            --cream: #FDF8F4;
+            --white: #FFFFFF;
+            --dark: #2C2C2C;
+            --gray: #6B6B6B;
+            --gray-light: #E8E3DF;
+            --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --card-hover: 0 6px 24px rgba(0,0,0,0.10);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ====== 语言切换按钮 ====== */
+        .lang-switch {
+            display: flex;
+            gap: 4px;
+            background: var(--warm-light);
+            border-radius: 30px;
+            padding: 3px;
+            flex-shrink: 0;
+        }
+        .lang-switch button {
+            border: none;
+            background: transparent;
+            padding: 5px 12px;
+            border-radius: 26px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.25s;
+            white-space: nowrap;
+        }
+        .lang-switch button.active {
+            background: var(--warm);
+            color: white;
+            box-shadow: 0 1px 6px rgba(224,123,60,0.3);
+        }
+        .lang-switch button:hover:not(.active) {
+            color: var(--warm);
+        }
+
+        /* ====== 顶部导航栏 ====== */
+        .top-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-light);
+            padding: 10px 20px;
+            font-size: 13px;
+            color: var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .top-bar .hours { display: flex; align-items: center; gap: 6px; }
+        .top-bar .hours .dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; flex-shrink: 0; }
+
+        /* ====== 主头部（含背景轮播） ====== */
+        .hero {
+            position: relative;
+            padding: 80px 20px 70px;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-bg-slides {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg-slides .bg-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.8s ease-in-out;
+        }
+        .hero-bg-slides .bg-slide.active {
+            opacity: 1;
+        }
+        .hero-bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(44,44,44,0.55) 0%,
+                rgba(44,44,44,0.40) 50%,
+                rgba(44,44,44,0.55) 100%
+            );
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 64px);
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+        .hero .tagline {
+            font-size: 16px;
+            color: rgba(255,255,255,0.90);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+        }
+        .hero .address-line {
+            margin-top: 18px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .hero .address-line a {
+            color: #FFD0A0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .hero .address-line a:hover {
+            text-decoration: underline;
+        }
+
+        /* ====== 内容容器 ====== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ====== 快捷信息条 ====== */
+        .info-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: -24px;
+            position: relative;
+            z-index: 10;
+            padding: 0 20px;
+        }
+        .info-strip .info-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 20px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 200px;
+            flex: 1;
+            max-width: 300px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(0,0,0,0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        .info-strip .info-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--warm);
+            border-radius: 0 0 2px 2px;
+        }
+        .info-strip .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+        }
+        .info-strip .info-icon { font-size: 28px; flex-shrink: 0; }
+        .info-strip .info-text strong {
+            display: block;
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+        .info-strip .info-text span {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* ====== 分类导航 ====== */
+        .category-nav { margin-top: 44px; margin-bottom: 16px; }
+        .category-nav h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+        .category-nav .nav-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .category-nav .nav-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 50px;
+            background: var(--white);
+            border: 1.5px solid var(--gray-light);
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .category-nav .nav-chip:hover {
+            border-color: var(--warm);
+            color: var(--warm);
+            background: var(--warm-light);
+            transform: translateY(-1px);
+        }
+        .category-nav .nav-chip .emoji { font-size: 20px; }
+
+        /* ====== 分区 ====== */
+        .zone-section { margin-top: 48px; }
+        .zone-section .zone-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--warm-light);
+        }
+        .zone-section .zone-header .zone-icon { font-size: 32px; }
+        .zone-section .zone-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .zone-section .zone-header .badge {
+            background: var(--warm-light);
+            color: var(--warm);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-left: auto;
+        }
+
+        /* ====== 商品卡片网格 ====== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s, box-shadow 0.25s;
+            cursor: default;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-hover);
+        }
+        .product-card .card-img-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #F0EDEA;
+            position: relative;
+        }
+        .product-card .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .product-card:hover .card-img { transform: scale(1.05); }
+        .product-card .card-body { padding: 16px 18px; }
+        .product-card .card-body .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .product-card .card-body .product-price {
+            font-size: 14px;
+            color: var(--warm);
+            font-weight: 700;
+        }
+        .product-card .card-body .product-price .currency {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* ====== 目录悬浮按钮 ====== */
+        .catalog-float {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--warm);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 11px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(224,123,60,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .catalog-float:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 24px rgba(224,123,60,0.45);
+        }
+        .catalog-float .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            width: 18px;
+        }
+        .catalog-float .hamburger span {
+            display: block;
+            height: 2px;
+            background: white;
+            border-radius: 1px;
+            transition: all 0.3s;
+        }
+        .catalog-float .hamburger span:nth-child(2) { width: 75%; }
+
+        /* ====== 搜索按钮（顶部，语言切换旁） ====== */
+        .search-float {
+            width: 34px;
+            height: 34px;
+            background: transparent;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+        .search-float:hover {
+            background: var(--gray-light);
+        }
+
+        /* ====== 搜索面板 ====== */
+        .search-panel {
+            position: fixed;
+            right: 16px;
+            top: 56px;
+            width: 280px;
+            background: var(--white);
+            z-index: 260;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            padding: 16px;
+            opacity: 0;
+            transform: translateY(-8px) scale(0.95);
+            transform-origin: top right;
+            transition: opacity 0.25s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        .search-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .search-panel input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-panel input:focus {
+            border-color: var(--warm);
+        }
+        .search-panel .search-results {
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 13px;
+            color: var(--gray);
+            overscroll-behavior: contain;
+        }
+        .search-panel .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--dark);
+            transition: background 0.15s;
+        }
+        .search-panel .search-result-item:hover {
+            background: var(--cream);
+        }
+        .search-panel .search-result-item .sr-emoji { font-size: 18px; }
+        .search-panel .no-results {
+            text-align: center;
+            color: var(--gray);
+            padding: 20px 0;
+            font-size: 13px;
+        }
+
+        /* 目录面板 — 从悬浮球飞出的小卡片 */
+        .catalog-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.25);
+            z-index: 250;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        .catalog-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .catalog-panel {
+            position: fixed;
+            left: 24px;
+            bottom: 74px;
+            width: 260px;
+            max-height: 400px;
+            background: var(--white);
+            z-index: 260;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(12px) scale(0.95);
+            transform-origin: bottom left;
+            transition: opacity 0.25s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .catalog-panel .scroll-fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(to top, var(--white), transparent);
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 0.2s;
+        }
+        .catalog-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .catalog-panel .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--gray-light);
+            flex-shrink: 0;
+        }
+        .catalog-panel .panel-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .catalog-panel .panel-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: var(--cream);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        .catalog-panel .panel-close:hover {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+        .catalog-panel .panel-list {
+            overflow-y: auto;
+            padding: 6px 0;
+            flex: 1;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+        .catalog-panel .panel-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 16px;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s;
+            border: none;
+            background: none;
+            width: 100%;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        .catalog-panel .panel-item:hover {
+            background: var(--cream);
+        }
+        .catalog-panel .panel-item .item-emoji {
+            font-size: 20px;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .catalog-panel .panel-item .item-arrow {
+            margin-left: auto;
+            color: var(--gray-light);
+            font-size: 12px;
+        }
+
+        /* ====== WhatsApp 浮动按钮（右侧） ====== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 200;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+        }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+        .whatsapp-tooltip {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            z-index: 200;
+            background: var(--dark);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .whatsapp-tooltip.show { opacity: 1; transform: translateY(0); }
+
+        /* ====== 回到顶部 ====== */
+        .back-to-top {
+            display: block;
+            text-align: center;
+            margin-top: 48px;
+            padding: 16px;
+            color: var(--warm);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity 0.2s;
+        }
+        .back-to-top:hover { opacity: 0.7; }
+
+        /* ====== 底部 ====== */
+        .footer {
+            margin-top: 64px;
+            padding: 40px 20px;
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            font-size: 13px;
+        }
+        .footer .store-name { color: var(--warm); font-weight: 700; font-size: 16px; }
+        .footer a { color: var(--warm); text-decoration: none; }
+
+        /* ====== 响应式 ====== */
+        @media (max-width: 768px) {
+            .lang-switch { top: 10px; right: 10px; }
+            .lang-switch button { padding: 6px 12px; font-size: 12px; }
+            .hero { padding: 60px 16px 48px; }
+            .hero h1 { font-size: 34px; }
+            .info-strip { flex-direction: column; align-items: stretch; }
+            .info-strip .info-card { max-width: none; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+            .product-card .card-img-wrap { height: 150px; }
+            .product-card .card-body { padding: 12px 14px; }
+            .product-card .card-body .product-name { font-size: 13px; }
+            .category-nav .nav-chips { gap: 8px; }
+            .category-nav .nav-chip { padding: 10px 16px; font-size: 13px; }
+            .catalog-float { bottom: 20px; left: 16px; padding: 10px 16px; font-size: 13px; }
+            .search-panel { right: 8px; top: 50px; width: 250px; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; }
+            .whatsapp-float svg { width: 28px; height: 28px; }
+            .whatsapp-tooltip { bottom: 84px; right: 20px; }
+            .catalog-panel { left: 12px; bottom: 64px; width: 240px; max-height: 370px; }
+            .zone-section .zone-header h3 { font-size: 18px; }
+            .top-bar { font-size: 11px; padding: 8px 12px; }
+        }
+
+        @media (max-width: 400px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .product-card .card-img-wrap { height: 130px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部状态栏 -->
+<div class="top-bar">
+    <span>📍 Av. Corrientes 4113, Almagro, CABA</span>
+    <span class="hours"><span class="dot"></span> <span data-i18n="open_today">Abierto hoy</span> 9:00 – 21:00</span>
+    <div style="display:flex;align-items:center;gap:6px;">
+        <button class="search-float" onclick="toggleSearch()" aria-label="Buscar">🔍</button>
+        <div class="lang-switch">
+            <button id="btn-es" class="active" onclick="switchLang('es')">🇪🇸 ES</button>
+            <button id="btn-zh" onclick="switchLang('zh')">🇨🇳 中文</button>
+        </div>
+    </div>
+</div>
+
+<!-- 主头部 -->
+<header class="hero">
+    <div class="hero-bg-slides">
+        <div class="bg-slide active" style="background-image: url('https://picsum.photos/id/116/1600/900');"></div>
+        <div class="bg-slide" style="background-image: url('https://picsum.photos/id/1015/1600/900');"></div>
+        <div class="bg-slide" style="background-image: url('https://picsum.photos/id/1043/1600/900');"></div>
+    </div>
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+        <h1>HOGAR ALEGRE</h1>
+        <p class="tagline" data-i18n="tagline">Tu tienda de confianza en Almagro</p>
+        <p class="address-line">
+            📍 <a href="https://maps.google.com/?q=Av.Corrientes+4113+Almagro+CABA" target="_blank" rel="noopener">Av. Corrientes 4113, Almagro, CABA</a>
+        </p>
+    </div>
+</header>
+
+<!-- 快捷信息 -->
+<div class="info-strip">
+    <div class="info-card">
+        <span class="info-icon">🕐</span>
+        <div class="info-text">
+            <strong data-i18n="info_hours_title">Lunes a Domingo</strong>
+            <span data-i18n="info_hours_desc">9:00 – 21:00 · Abierto todos los días</span>
+        </div>
+    </div>
+    <div class="info-card">
+        <span class="info-icon">📞</span>
+        <div class="info-text">
+            <strong data-i18n="info_contact_title">Contactanos</strong>
+            <span>+54 9 11 3878-2727</span>
+        </div>
+    </div>
+    <div class="info-card">
+        <span class="info-icon">🏷️</span>
+        <div class="info-text">
+            <strong data-i18n="info_category_title">Todo para tu hogar</strong>
+            <span data-i18n="info_category_desc">Ropa · Calzado · Deco · Limpieza · Cocina</span>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+
+    <!-- 分类导航 -->
+    <nav class="category-nav" id="categorias">
+        <h2 data-i18n="nav_title">🧭 ¿Qué estás buscando?</h2>
+        <div class="nav-chips">
+            <a href="#ropa" class="nav-chip"><span class="emoji">👕</span> <span data-i18n="cat_ropa">Ropa</span></a>
+            <a href="#calzado" class="nav-chip"><span class="emoji">👟</span> <span data-i18n="cat_calzado">Calzado y Carteras</span></a>
+            <a href="#limpieza" class="nav-chip"><span class="emoji">🧴</span> <span data-i18n="cat_limpieza">Limpieza e Higiene</span></a>
+            <a href="#cocina" class="nav-chip"><span class="emoji">🍳</span> <span data-i18n="cat_cocina">Artículos de Cocina</span></a>
+            <a href="#deco" class="nav-chip"><span class="emoji">🎁</span> <span data-i18n="cat_deco">Decoración y Regalos</span></a>
+        </div>
+    </nav>
+
+    <!-- ===== 1. Ropa 服装区 ===== -->
+    <section class="zone-section" id="ropa">
+        <div class="zone-header">
+            <span class="zone-icon">👕</span>
+            <h3 data-i18n="zone_ropa">Ropa</h3>
+            <span class="badge" data-i18n="badge_products">4 productos</span>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/cotton-tshirt" alt="Remera algodón" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_ropa1">Remera Básica de Algodón</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 4.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/winter-jacket" alt="Campera" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_ropa2">Campera Abrigada Invierno</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 18.000</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/pants-trousers" alt="Pantalón" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_ropa3">Pantalón de Vestir Clásico</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 12.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/wool-scarf" alt="Bufanda" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_ropa4">Bufanda de Lana Tejida</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 3.800</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 2. Calzado y Carteras 鞋包区 ===== -->
+    <section class="zone-section" id="calzado">
+        <div class="zone-header">
+            <span class="zone-icon">👟</span>
+            <h3 data-i18n="zone_calzado">Calzado y Carteras</h3>
+            <span class="badge" data-i18n="badge_products">4 productos</span>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/sneakers-shoes" alt="Zapatillas" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_calz1">Zapatillas Urbanas Unisex</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 22.000</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/sandals" alt="Sandalias" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_calz2">Sandalias de Verano</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 8.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/leather-handbag" alt="Cartera" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_calz3">Cartera de Cuero Elegante</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 25.000</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/backpack-bag" alt="Mochila" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_calz4">Mochila Casual Resistente</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 14.500</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3. Limpieza e Higiene 日用品区 ===== -->
+    <section class="zone-section" id="limpieza">
+        <div class="zone-header">
+            <span class="zone-icon">🧴</span>
+            <h3 data-i18n="zone_limpieza">Limpieza e Higiene</h3>
+            <span class="badge" data-i18n="badge_products">4 productos</span>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/detergent-soap" alt="Detergente" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_limp1">Detergente Líquido 750ml</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 1.200</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/shampoo-bottle" alt="Shampoo" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_limp2">Shampoo Familiar 1L</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 3.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/toilet-paper" alt="Papel higiénico" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_limp3">Papel Higiénico x6 Rollos</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 2.800</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/soap-bar" alt="Jabón" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_limp4">Jabón de Tocador x3</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 1.500</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. Artículos de Cocina 厨房用品区 ===== -->
+    <section class="zone-section" id="cocina">
+        <div class="zone-header">
+            <span class="zone-icon">🍳</span>
+            <h3 data-i18n="zone_cocina">Artículos de Cocina</h3>
+            <span class="badge" data-i18n="badge_products">4 productos</span>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/stainless-steel-pot" alt="Olla" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_coci1">Olla de Acero Inoxidable 24cm</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 15.000</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/cutlery-set" alt="Cubiertos" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_coci2">Set de Cubiertos x24</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 9.800</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/ceramic-plates" alt="Platos" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_coci3">Platos de Cerámica x4</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 7.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/glass-cups" alt="Vasos" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_coci4">Vasos de Vidrio x6</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 4.200</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. Decoración y Regalos 装饰品/礼品区 ===== -->
+    <section class="zone-section" id="deco">
+        <div class="zone-header">
+            <span class="zone-icon">🎁</span>
+            <h3 data-i18n="zone_deco">Decoración y Regalos</h3>
+            <span class="badge" data-i18n="badge_products">4 productos</span>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/scented-candle" alt="Velas" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_deco1">Velas Aromáticas de Soja</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 2.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/wooden-photo-frame" alt="Portarretratos" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_deco2">Portarretratos de Madera</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 4.000</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/decorative-vase" alt="Jarrón" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_deco3">Jarrón Decorativo 30cm</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 6.500</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="card-img-wrap"><img class="card-img" src="https://loremflickr.com/440/400/home-decoration" alt="Adornos" loading="lazy"></div>
+                <div class="card-body">
+                    <div class="product-name" data-i18n="prod_deco4">Adornos Surtidos para Hogar</div>
+                    <div class="product-price"><span class="currency">ARS$</span> 1.800</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="#categorias" class="back-to-top" data-i18n="back_top">⬆ Volver a categorías</a>
+
+</main>
+
+<footer class="footer">
+    <p class="store-name">HOGAR ALEGRE</p>
+    <p>📍 Av. Corrientes 4113, Almagro, CABA · 📞 +54 9 11 3878-2727</p>
+    <p style="margin-top:8px;" data-i18n="footer_hours">🕐 Abierto todos los días de 9:00 a 21:00</p>
+    <p style="margin-top:16px;opacity:0.5;">© 2026 HOGAR ALEGRE. Todos los derechos reservados.</p>
+</footer>
+
+<!-- 目录悬浮按钮 -->
+<button class="catalog-float" onclick="toggleCatalog()" aria-label="Catálogo">
+    <span class="hamburger"><span></span><span></span><span></span></span>
+    <span data-i18n="catalog_btn">商品目录</span>
+</button>
+
+<!-- 搜索面板 -->
+<div class="search-panel" id="searchPanel">
+    <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder"
+           placeholder="Buscar productos..."
+           oninput="doSearch()"
+           onkeydown="if(event.key==='Escape')toggleSearch()">
+    <div class="search-results" id="searchResults">
+        <div class="no-results" data-i18n="search_hint">Escribe para buscar productos</div>
+    </div>
+</div>
+
+<!-- 目录遮罩 -->
+<div class="catalog-overlay" id="catalogOverlay" onclick="toggleCatalog()"></div>
+
+<!-- 目录侧边面板 -->
+<aside class="catalog-panel" id="catalogPanel">
+    <div class="panel-header">
+        <h3 data-i18n="catalog_title">📋 商品目录</h3>
+        <button class="panel-close" onclick="toggleCatalog()">✕</button>
+    </div>
+    <nav class="panel-list">
+        <a class="panel-item" href="#ropa" onclick="toggleCatalog()">
+            <span class="item-emoji">👕</span><span data-i18n="cat_ropa">Ropa</span><span class="item-arrow">›</span>
+        </a>
+        <a class="panel-item" href="#calzado" onclick="toggleCatalog()">
+            <span class="item-emoji">👟</span><span data-i18n="cat_calzado">Calzado y Carteras</span><span class="item-arrow">›</span>
+        </a>
+        <a class="panel-item" href="#limpieza" onclick="toggleCatalog()">
+            <span class="item-emoji">🧴</span><span data-i18n="cat_limpieza">Limpieza e Higiene</span><span class="item-arrow">›</span>
+        </a>
+        <a class="panel-item" href="#cocina" onclick="toggleCatalog()">
+            <span class="item-emoji">🍳</span><span data-i18n="cat_cocina">Artículos de Cocina</span><span class="item-arrow">›</span>
+        </a>
+        <a class="panel-item" href="#deco" onclick="toggleCatalog()">
+            <span class="item-emoji">🎁</span><span data-i18n="cat_deco">Decoración y Regalos</span><span class="item-arrow">›</span>
+        </a>
+        <div style="height:12px;"></div>
+    </nav>
+    <div class="scroll-fade" id="scrollFade"></div>
+</aside>
+<a href="https://wa.me/5491138782727?text=Hola%20HOGAR%20ALEGRE%2C%20vi%20su%20sitio%20web%20y%20quisiera%20consultar..."
+   class="whatsapp-float"
+   target="_blank" rel="noopener"
+   aria-label="Contactar por WhatsApp"
+   onmouseenter="document.getElementById('wa-tip').classList.add('show')"
+   onmouseleave="document.getElementById('wa-tip').classList.remove('show')">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<div class="whatsapp-tooltip" id="wa-tip" data-i18n="wa_tip">💬 ¿Consultas? Escribinos</div>
+
+<!-- ===== 语言切换脚本 ===== -->
+<script>
+const i18n = {
+    es: {
+        open_today: 'Abierto hoy',
+        tagline: 'Tu tienda de confianza en Almagro',
+        info_hours_title: 'Lunes a Domingo',
+        info_hours_desc: '9:00 – 21:00 · Abierto todos los días',
+        info_contact_title: 'Contactanos',
+        info_category_title: 'Todo para tu hogar',
+        info_category_desc: 'Ropa · Calzado · Deco · Limpieza · Cocina',
+        nav_title: '🧭 ¿Qué estás buscando?',
+        cat_ropa: 'Ropa',
+        cat_calzado: 'Calzado y Carteras',
+        cat_limpieza: 'Limpieza e Higiene',
+        cat_cocina: 'Artículos de Cocina',
+        cat_deco: 'Decoración y Regalos',
+        zone_ropa: 'Ropa',
+        zone_calzado: 'Calzado y Carteras',
+        zone_limpieza: 'Limpieza e Higiene',
+        zone_cocina: 'Artículos de Cocina',
+        zone_deco: 'Decoración y Regalos',
+        badge_products: '4 productos',
+        prod_ropa1: 'Remera Básica de Algodón',
+        prod_ropa2: 'Campera Abrigada Invierno',
+        prod_ropa3: 'Pantalón de Vestir Clásico',
+        prod_ropa4: 'Bufanda de Lana Tejida',
+        prod_calz1: 'Zapatillas Urbanas Unisex',
+        prod_calz2: 'Sandalias de Verano',
+        prod_calz3: 'Cartera de Cuero Elegante',
+        prod_calz4: 'Mochila Casual Resistente',
+        prod_limp1: 'Detergente Líquido 750ml',
+        prod_limp2: 'Shampoo Familiar 1L',
+        prod_limp3: 'Papel Higiénico x6 Rollos',
+        prod_limp4: 'Jabón de Tocador x3',
+        prod_coci1: 'Olla de Acero Inoxidable 24cm',
+        prod_coci2: 'Set de Cubiertos x24',
+        prod_coci3: 'Platos de Cerámica x4',
+        prod_coci4: 'Vasos de Vidrio x6',
+        prod_deco1: 'Velas Aromáticas de Soja',
+        prod_deco2: 'Portarretratos de Madera',
+        prod_deco3: 'Jarrón Decorativo 30cm',
+        prod_deco4: 'Adornos Surtidos para Hogar',
+        catalog_btn: 'Catálogo',
+        catalog_title: '📋 Catálogo',
+        search_placeholder: 'Buscar productos...',
+        search_hint: 'Escribe para buscar productos',
+        search_noresult: 'Sin resultados',
+        back_top: '⬆ Volver a categorías',
+        footer_hours: '🕐 Abierto todos los días de 9:00 a 21:00',
+        wa_tip: '💬 ¿Consultas? Escribinos'
+    },
+    zh: {
+        open_today: '今日营业中',
+        tagline: '您在 Almagro 区的信赖之选',
+        info_hours_title: '每天营业',
+        info_hours_desc: '9:00 – 21:00 · 全年无休',
+        info_contact_title: '联系我们',
+        info_category_title: '一站式家居购物',
+        info_category_desc: '服装 · 鞋包 · 日用品 · 厨房 · 装饰',
+        nav_title: '🧭 您想找什么？',
+        cat_ropa: '服装区',
+        cat_calzado: '鞋包区',
+        cat_limpieza: '日用品区',
+        cat_cocina: '厨房用品区',
+        cat_deco: '装饰礼品区',
+        zone_ropa: '服装区',
+        zone_calzado: '鞋包区',
+        zone_limpieza: '日用品区',
+        zone_cocina: '厨房用品区',
+        zone_deco: '装饰礼品区',
+        badge_products: '4件商品',
+        prod_ropa1: '纯棉基础款T恤',
+        prod_ropa2: '冬季保暖外套',
+        prod_ropa3: '经典西裤',
+        prod_ropa4: '羊毛编织围巾',
+        prod_calz1: '中性休闲运动鞋',
+        prod_calz2: '夏季凉鞋',
+        prod_calz3: '优雅真皮手提包',
+        prod_calz4: '耐用休闲背包',
+        prod_limp1: '洗洁精 750ml',
+        prod_limp2: '家庭装洗发水 1L',
+        prod_limp3: '卫生纸 6卷装',
+        prod_limp4: '香皂 3块装',
+        prod_coci1: '不锈钢锅 24cm',
+        prod_coci2: '餐具套装 24件',
+        prod_coci3: '陶瓷餐盘 4件装',
+        prod_coci4: '玻璃水杯 6件装',
+        prod_deco1: '大豆香薰蜡烛',
+        prod_deco2: '木质相框',
+        prod_deco3: '装饰花瓶 30cm',
+        prod_deco4: '家居装饰品组合',
+        catalog_btn: '商品目录',
+        catalog_title: '📋 商品目录',
+        search_placeholder: '搜索商品...',
+        search_hint: '输入关键词搜索商品',
+        search_noresult: '未找到匹配商品',
+        back_top: '⬆ 返回分类目录',
+        footer_hours: '🕐 每天 9:00 – 21:00 营业',
+        wa_tip: '💬 有疑问？咨询我们'
+    }
+};
+
+let currentLang = 'es';
+
+function toggleCatalog() {
+    const overlay = document.getElementById('catalogOverlay');
+    const panel = document.getElementById('catalogPanel');
+    const isOpen = panel.classList.contains('open');
+
+    if (isOpen) {
+        overlay.classList.remove('open');
+        panel.classList.remove('open');
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+    } else {
+        const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+        overlay.classList.add('open');
+        panel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.body.style.paddingRight = scrollbarW + 'px';
+    }
+}
+
+function switchLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+            el.textContent = i18n[lang][key];
+        }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[lang] && i18n[lang][key]) {
+            el.setAttribute('placeholder', i18n[lang][key]);
+        }
+    });
+
+    // 更新页面标题
+    if (lang === 'zh') {
+        document.title = 'HOGAR ALEGRE · 家居礼品店 · Almagro';
+        document.querySelector('meta[name="description"]').setAttribute('content',
+            'HOGAR ALEGRE，您在 Almagro 区的家居礼品店。服装、鞋包、日用品、厨房用品、装饰礼品。Av. Corrientes 4113。欢迎光临！');
+    } else {
+        document.title = 'HOGAR ALEGRE · Tienda de Regalos y Artículos para el Hogar · Almagro';
+        document.querySelector('meta[name="description"]').setAttribute('content',
+            'HOGAR ALEGRE, tu tienda de regalos, artículos de uso diario, ropa, calzado y más en Almagro. Av. Corrientes 4113. ¡Visitanos!');
+    }
+
+    localStorage.setItem('hogar-alegre-lang', lang);
+}
+
+// 加载保存的语言偏好
+const savedLang = localStorage.getItem('hogar-alegre-lang');
+if (savedLang && i18n[savedLang]) {
+    switchLang(savedLang);
+}
+
+// 防止目录面板内滚动穿透到页面
+document.getElementById('catalogPanel').addEventListener('wheel', function(e) {
+    e.stopPropagation();
+});
+document.getElementById('catalogPanel').addEventListener('touchmove', function(e) {
+    e.stopPropagation();
+});
+
+// ===== 搜索功能 =====
+function toggleSearch() {
+    const panel = document.getElementById('searchPanel');
+    const input = document.getElementById('searchInput');
+    const catalogOpen = document.getElementById('catalogPanel').classList.contains('open');
+    const isOpen = panel.classList.contains('open');
+    if (isOpen) {
+        panel.classList.remove('open');
+        if (!catalogOpen) {
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+        }
+        input.value = '';
+        document.getElementById('searchResults').innerHTML = '<div class="no-results">' + (i18n[currentLang].search_hint || 'Escribe para buscar productos') + '</div>';
+    } else {
+        const scrollbarW = window.innerWidth - document.documentElement.clientWidth;
+        panel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.body.style.paddingRight = scrollbarW + 'px';
+        setTimeout(() => input.focus(), 300);
+    }
+}
+
+// 构建搜索索引
+function buildSearchIndex() {
+    const items = [];
+    document.querySelectorAll('.product-card').forEach(card => {
+        const nameEl = card.querySelector('.product-name');
+        const priceEl = card.querySelector('.product-price');
+        const zoneEl = card.closest('.zone-section');
+        const zoneName = zoneEl ? zoneEl.querySelector('h3').textContent : '';
+        const zoneId = zoneEl ? zoneEl.getAttribute('id') : '';
+        if (nameEl) {
+            items.push({
+                name: nameEl.textContent,
+                price: priceEl ? priceEl.textContent.trim() : '',
+                zone: zoneName,
+                zoneId: zoneId,
+                card: card,
+                emoji: zoneEl ? zoneEl.querySelector('.zone-icon').textContent : ''
+            });
+        }
+    });
+    return items;
+}
+
+function doSearch() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const resultsDiv = document.getElementById('searchResults');
+    if (!query) {
+        resultsDiv.innerHTML = '<div class="no-results">' + (i18n[currentLang].search_hint || 'Escribe para buscar productos') + '</div>';
+        return;
+    }
+
+    const allItems = buildSearchIndex();
+    const matches = allItems.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.zone.toLowerCase().includes(query)
+    );
+
+    if (matches.length === 0) {
+        resultsDiv.innerHTML = '<div class="no-results">' + (i18n[currentLang].search_noresult || 'Sin resultados') + '</div>';
+        return;
+    }
+
+    resultsDiv.innerHTML = matches.slice(0, 8).map(item =>
+        '<a class="search-result-item" href="#' + item.zoneId + '" onclick="toggleSearch();highlightCard(this)" data-card-name="' + item.name + '">' +
+        '<span class="sr-emoji">' + item.emoji + '</span>' +
+        '<span>' + item.name + ' · <strong>' + item.price + '</strong></span>' +
+        '</a>'
+    ).join('');
+}
+
+function highlightCard(link) {
+    const name = link.getAttribute('data-card-name');
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.style.outline = '';
+        card.style.outlineOffset = '';
+    });
+    document.querySelectorAll('.product-card').forEach(card => {
+        const nameEl = card.querySelector('.product-name');
+        if (nameEl && nameEl.textContent === name) {
+            card.style.outline = '2px solid var(--warm)';
+            card.style.outlineOffset = '4px';
+            card.style.borderRadius = '14px';
+            setTimeout(() => {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+    });
+}
+
+// 点击其他地方关闭搜索
+document.addEventListener('click', function(e) {
+    const panel = document.getElementById('searchPanel');
+    const btn = document.querySelector('.search-float');
+    if (panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) {
+        toggleSearch();
+    }
+});
+
+// ===== 头部背景轮播 =====
+(function() {
+    const slides = document.querySelectorAll('.bg-slide');
+    if (slides.length === 0) return;
+    let current = 0;
+    slides[0].classList.add('active');
+    setInterval(() => {
+        slides[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+    }, 6000);
+})();
+</script>
+
+</body>
+</html>
